@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AVAES minimal project 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project", "coordinate_system", "spaces", "equipment_types", "equipment", "connections", "sources"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "project": { "type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/id" } } },
+    "coordinate_system": { "type": "object", "additionalProperties": false, "required": ["length_unit", "angle_unit", "axes", "origin"], "properties": { "length_unit": { "const": "m" }, "angle_unit": { "const": "deg" }, "axes": { "const": "X right, Y up, Z up" }, "origin": { "$ref": "#/$defs/id" } } },
+    "spaces": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/space" } },
+    "equipment_types": { "type": "array", "items": { "$ref": "#/$defs/equipmentType" } },
+    "equipment": { "type": "array", "items": { "$ref": "#/$defs/equipment" } },
+    "connections": { "type": "array", "items": { "$ref": "#/$defs/connection" } },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "positive": { "type": "number", "exclusiveMinimum": 0 },
+    "space": { "type": "object", "additionalProperties": false, "required": ["id", "name", "origin", "width_m", "depth_m", "height_m"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/id" }, "origin": { "$ref": "#/$defs/point" }, "width_m": { "$ref": "#/$defs/positive" }, "depth_m": { "$ref": "#/$defs/positive" }, "height_m": { "$ref": "#/$defs/positive" } } },
+    "point": { "type": "object", "additionalProperties": false, "required": ["x", "y", "z"], "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } } },
+    "port": { "type": "object", "additionalProperties": false, "required": ["id", "direction", "signal_type"], "properties": { "id": { "$ref": "#/$defs/id" }, "direction": { "enum": ["input", "output"] }, "signal_type": { "$ref": "#/$defs/id" } } },
+    "equipmentType": { "type": "object", "additionalProperties": false, "required": ["id", "name", "category", "source_id", "ports"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/id" }, "category": { "$ref": "#/$defs/id" }, "source_id": { "$ref": "#/$defs/id" }, "ports": { "type": "array", "items": { "$ref": "#/$defs/port" } } } },
+    "equipment": { "type": "object", "additionalProperties": false, "required": ["id", "type_id", "space_id", "position", "azimuth_deg"], "properties": { "id": { "$ref": "#/$defs/id" }, "type_id": { "$ref": "#/$defs/id" }, "space_id": { "$ref": "#/$defs/id" }, "position": { "$ref": "#/$defs/point" }, "azimuth_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 } } },
+    "endpoint": { "type": "object", "additionalProperties": false, "required": ["equipment_id", "port_id"], "properties": { "equipment_id": { "$ref": "#/$defs/id" }, "port_id": { "$ref": "#/$defs/id" } } },
+    "connection": { "type": "object", "additionalProperties": false, "required": ["id", "from", "to", "signal_type"], "properties": { "id": { "$ref": "#/$defs/id" }, "from": { "$ref": "#/$defs/endpoint" }, "to": { "$ref": "#/$defs/endpoint" }, "signal_type": { "$ref": "#/$defs/id" } } },
+    "source": { "type": "object", "additionalProperties": false, "required": ["id", "name", "reference"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/id" }, "reference": { "$ref": "#/$defs/id" } } }
+  }
+}
+
