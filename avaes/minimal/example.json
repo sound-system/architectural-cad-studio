@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "project": { "id": "demo", "name": "示例会议室" },
+  "coordinate_system": { "length_unit": "m", "angle_unit": "deg", "axes": "X right, Y up, Z up", "origin": "房间地面西南角" },
+  "spaces": [{ "id": "room", "name": "会议室", "origin": { "x": 0, "y": 0, "z": 0 }, "width_m": 8, "depth_m": 6, "height_m": 3 }],
+  "equipment_types": [
+    { "id": "dsp-type", "name": "示例处理器", "category": "processor", "source_id": "demo-source", "ports": [{ "id": "out", "direction": "output", "signal_type": "analog-line" }] },
+    { "id": "speaker-type", "name": "示例有源扬声器", "category": "loudspeaker", "source_id": "demo-source", "ports": [{ "id": "in", "direction": "input", "signal_type": "analog-line" }] }
+  ],
+  "equipment": [
+    { "id": "dsp", "type_id": "dsp-type", "space_id": "room", "position": { "x": 1, "y": 1, "z": 1 }, "azimuth_deg": 0 },
+    { "id": "speaker", "type_id": "speaker-type", "space_id": "room", "position": { "x": 4, "y": 5, "z": 2.5 }, "azimuth_deg": 270 }
+  ],
+  "connections": [{ "id": "signal-1", "from": { "equipment_id": "dsp", "port_id": "out" }, "to": { "equipment_id": "speaker", "port_id": "in" }, "signal_type": "analog-line" }],
+  "sources": [{ "id": "demo-source", "name": "示意数据", "reference": "虚构示例，不代表真实设备" }]
+}
+
